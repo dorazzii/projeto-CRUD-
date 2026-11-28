@@ -11,20 +11,37 @@ Trabalho de Programação e Técnicas para Aplicações Servidor 3.
 Saber para onde o dinheiro está indo. Muita gente se surpreende ao somar, no fim do mês, quanto gasta em delivery ou assinaturas. Sem registro, o dinheiro simplesmente "some".
 
 ## Como rodar
-
-    npm install
-    npm run dev
-
-O servidor sobe em http://localhost:3000. Os dados ficam em memória e são apagados quando o servidor reinicia.
+Requisitos: Node.js 18 ou superior e Docker.
+Crie um arquivo `.env` na raiz do projeto (ele não vai para o repositório):
+ MONGO_USER=admin
+ MONGO_PASSWORD=senha_dev_123
+ MONGO_DB=controle_financeiro
+ MONGODB_URI=mongodb://admin:senha_dev_123@localhost:27017/controle_financeiro?authSource=admin
+Depois:
+ npm install
+ npm run dev
+O `npm run dev` inicia sozinho o container do MongoDB e depois o servidor em
+http://localhost:3000. Para rodar sem reiniciar a cada alteração, use `npm start`.
+Para parar o banco, use `npm run db:stop`.
 
 ## Estrutura
+ src/
+ server.js sobe o servidor (listen) e conecta ao MongoDB
+ app.js configura o Express e chama as rotas
+ config/ conexão com o MongoDB
+ routes/ qual URL chama qual controller
+ controllers/ lê a requisição, chama o service e monta a resposta
+ services/ regras de negócio e validações
+ models/ acesso ao banco: inserir, buscarTodas, buscarPorId, atualizar, remover
+ middlewares/ logger e identificação do usuário
+ utils/ erros de negócio
+ scripts/
+ iniciar-mongo.sh inicia o container do MongoDB
+O fluxo de uma requisição é routes, controllers, services e models.
 
-    src/
-      app.js          configura o Express e sobe o servidor
-      data/           dados em memória
-      middlewares/    logger e identificação do usuário
-      controllers/    o que cada rota faz
-      routes/         qual URL chama qual função
+## Banco de dados
+Os dados ficam no MongoDB, em um container Docker com volume, então continuam existindo
+quando o servidor reinicia. As coleções são `usuarios`, `contas`, `categorias` e `lancamentos`.
 
 ## Identificação do usuário
 
