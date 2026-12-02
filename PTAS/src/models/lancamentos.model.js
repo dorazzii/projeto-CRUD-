@@ -24,4 +24,4 @@ export async function atualizar(id, campos) {
 export async function remover(id) {
  const resultado = await colecao(NOME_COLECAO).deleteOne({ id });
  return resultado.deletedCount > 0;
-}
+} 
