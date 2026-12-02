@@ -1,4 +1,3 @@
-src / controllers / lancamentos.controller.js
 import * as lancamentosService from '../services/lancamentos.service.js';
 import { responderErro } from '../utils/erros.js';
 export async function criarLancamento(req, res) {

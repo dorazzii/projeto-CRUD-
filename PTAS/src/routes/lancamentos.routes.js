@@ -8,7 +8,7 @@ import {
   listarLancamentos,
   buscarLancamento,
   apagarLancamento
-} from '../controllers/lancamentosController.js';
+} from '../controllers/lancamentos.controller.js';
 
 const router = express.Router();
 

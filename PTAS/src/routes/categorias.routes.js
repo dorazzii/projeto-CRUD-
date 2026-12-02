@@ -6,7 +6,7 @@ import {
   buscarCategoria,
   atualizarCategoria,
   apagarCategoria
-} from '../controllers/categoriasController.js';
+} from '../controllers/categorias.controller.js';
 
 const router = express.Router();
 

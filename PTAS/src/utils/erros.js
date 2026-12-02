@@ -1,4 +1,3 @@
-src/utils/erros.js
 export class ErroNegocio extends Error {
  constructor(mensagem, tipo = 'validacao') {
  super(mensagem);

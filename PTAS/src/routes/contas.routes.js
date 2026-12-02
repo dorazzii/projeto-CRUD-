@@ -8,7 +8,7 @@ import {
   apagarConta,
   saldoDaConta,
   extratoDaConta
-} from '../controllers/contasController.js';
+} from '../controllers/contas.controller.js';
 
 const router = express.Router();
 
