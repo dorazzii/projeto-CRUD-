@@ -29,3 +29,18 @@ export async function remover(id) {
     }
     await usuariosModel.remover(usuario.id);
 }
+
+export async function atualizar(id, { nome, email }) {
+    const usuario = await buscarPorId(id);
+    const campos = {};
+    if (nome) {
+        campos.nome = nome;
+    }
+    if (email) {
+        campos.email = email;
+    }
+    if (Object.keys(campos).length === 0) {
+        throw new ErroNegocio('Informe nome ou email para atualizar');
+    }
+    return usuariosModel.atualizar(usuario.id, campos);
+}
