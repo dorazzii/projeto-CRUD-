@@ -2,17 +2,16 @@
   "name": "projeto-CRUD-",
   "version": "1.0.0",
   "description": "",
-  "main": "app.js",
+  "main": "src/server.js",
   "scripts": {
-  "dev": "node --watch src/server.js",
-  "start": "node src/server.js",
-  "predev": "npm run db:start",
-  "db:start": "bash scripts/iniciar-mongo.sh",
-  "db:stop": "docker stop mongo-controle-financeiro",
-  "db:reset": "docker rm -f mongo-controle-financeiro; docker volume rm mongo-controle-financeiro-dados",
-  "test": "echo \"Error: no test specified\" && exit 1"
-},
-
+    "dev": "node --watch src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:start": "bash scripts/iniciar-mongo.sh",
+    "db:stop": "docker stop mongo-controle-financeiro",
+    "predev": "npm run db:start",
+    "start": "node src/server.js",
+    "db:reset": "docker rm -f mongo-controle-financeiro; docker volume rm mongo-controle-financeiro-dados"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dorazzii/projeto-CRUD-.git"

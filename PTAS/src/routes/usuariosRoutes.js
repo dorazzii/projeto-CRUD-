@@ -6,7 +6,7 @@ const router = express.Router();
 router.post('/', criarUsuario);
 router.get('/', listarUsuarios);
 router.get('/:id', buscarUsuario);
-router.delete('/:id', apagarUsuario);
 router.put('/:id', atualizarUsuario);
+router.delete('/:id', apagarUsuario);
 
 export default router;

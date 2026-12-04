@@ -24,18 +24,18 @@ export async function buscarUsuario(req, res) {
     responderErro(res, erro);
   }
 }
-export async function apagarUsuario(req, res) {
-  try {
-    await usuariosService.remover(parseInt(req.params.id));
-    res.json({ mensagem: 'Usuário removido' });
-  } catch (erro) {
-    responderErro(res, erro);
-  }
-}
 export async function atualizarUsuario(req, res) {
   try {
     const usuario = await usuariosService.atualizar(parseInt(req.params.id), req.body || {});
     res.json(usuario);
+  } catch (erro) {
+    responderErro(res, erro);
+  }
+}
+export async function apagarUsuario(req, res) {
+  try {
+    await usuariosService.remover(parseInt(req.params.id));
+    res.json({ mensagem: 'Usuário removido' });
   } catch (erro) {
     responderErro(res, erro);
   }
