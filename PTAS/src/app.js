@@ -7,7 +7,7 @@ import contasRoutes from './routes/contasRoutes.js';
 import lancamentosRoutes from './routes/lancamentosRoutes.js';
 
 const app = express();
-const PORT = 3000;
+
 
 app.use(express.json());
 app.use(logger);
@@ -26,6 +26,4 @@ app.use((req, res) => {
   res.status(404).json({ erro: 'Rota não encontrada' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
-});
+export default app;
